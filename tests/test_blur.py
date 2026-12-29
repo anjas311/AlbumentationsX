@@ -630,3 +630,13 @@ def test_gaussian_blur_accepts_foreign_byte_order_and_float16(target_name, shape
     else:
         np.testing.assert_array_equal(actual.astype(np.float32), expected)
     np.testing.assert_array_equal(foreign, original)
+
+
+@pytest.mark.parametrize("step_range", [(0.0, 0.0), (0.0, 0.01)])
+@pytest.mark.parametrize("strict", [False, True])
+def test_zoom_blur_rejects_zero_step_at_construction(
+    step_range: tuple[float, float],
+    strict: bool,
+) -> None:
+    with pytest.raises(ValueError, match="step_factor_range"):
+        A.ZoomBlur(step_factor_range=step_range, strict=strict)
