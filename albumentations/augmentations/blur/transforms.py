@@ -1704,7 +1704,7 @@ class ZoomBlur(ImageOnlyTransform):
         ]
         step_factor_range: Annotated[
             tuple[float, float],
-            AfterValidator(check_range_bounds(0)),
+            AfterValidator(check_range_bounds(0, min_inclusive=False)),
             AfterValidator(nondecreasing),
         ]
 
